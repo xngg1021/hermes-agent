@@ -42,7 +42,9 @@ Fixes #
 
 ### Code
 
-- [ ] I've read the [Contributing Guide](https://github.com/NousResearch/hermes-agent/blob/main/CONTRIBUTING.md)
+- [ ] I have read the [Lyomenos contribution terms](https://github.com/xngg1021/lyomenos/blob/main/CONTRIBUTING.md#license) and [license scope](https://github.com/xngg1021/lyomenos/blob/main/LICENSE-APPLICATION.md).
+- [ ] I have authority to offer my new original Lyomenos contributions in this PR under SLL 1.0 and do so, except as expressly identified below. I have identified imports and preserved their original terms and notices.
+- Sources, revisions, modifications and exceptions (or “none”; for an import-only PR, state that no new original material is offered):
 - [ ] My commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) (`fix(scope):`, `feat(scope):`, etc.)
 - [ ] I searched for [existing PRs](https://github.com/NousResearch/hermes-agent/pulls) to make sure this isn't a duplicate
 - [ ] My PR contains **only** changes related to this fix/feature (no unrelated commits)

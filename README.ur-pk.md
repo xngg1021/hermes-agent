@@ -254,7 +254,7 @@ scripts/run_tests.sh
 
 ## لائسنس (License)
 
-MIT — تفصیلات کے لیے [LICENSE](LICENSE) دیکھیں۔
+اصل Hermes پر [MIT](LICENSES/MIT-NousResearch.txt) کا اطلاق ہوتا ہے۔ Lyomenos کی نئی مجاز شراکتوں کے لیے [SLL 1.0 کا دائرۂ اطلاق](LICENSE-APPLICATION.md) دیکھیں۔ دیگر اجزا کی اپنی شرائط برقرار ہیں۔
 
 [نوس ریسرچ (Nous Research)](https://nousresearch.com) کی جانب سے تیار کردہ۔
 

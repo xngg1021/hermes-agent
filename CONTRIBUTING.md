@@ -1004,4 +1004,8 @@ test(tools): add unit tests for file_operations
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under the [MIT License](LICENSE).
+This section governs submissions to **Lyomenos**. The upstream project sets its own contribution terms.
+
+For new original material submitted for inclusion in Lyomenos after adoption, explicitly confirm in the pull request that you have authority and offer that material under [SLL 1.0](LICENSE), within the [published scope](LICENSE-APPLICATION.md). You retain ownership. We do not require a copyright assignment or a blanket right to relicense.
+
+For imports and adaptations, identify the source, revision, files and changes. Keep the [Hermes MIT terms](LICENSES/MIT-NousResearch.txt) and all applicable third-party notices. Distinguish your additions from existing material. Identify any separate grant or exception before review. Maintainers should resolve unclear rights before merging. Do not infer a new grant from an older submission or from silence.

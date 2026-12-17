@@ -255,6 +255,6 @@ Remove-Item -Recurse -Force "$env:LOCALAPPDATA\hermes\hermes-agent\venv"
 
 ## License
 
-MIT — see [LICENSE](../../LICENSE).
+The inherited desktop code retains its [MIT terms](../../LICENSES/MIT-NousResearch.txt) and component notices. See [Lyomenos licensing](../../LICENSE-APPLICATION.md) for downstream additions.
 
 Built by [Nous Research](https://nousresearch.com).

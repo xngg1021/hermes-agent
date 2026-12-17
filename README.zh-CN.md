@@ -1,6 +1,8 @@
 # Hermes Agent：资产负债表的另一面
 
-**独立维护版** · [English](README.md) · [逐项记录和统计口径](docs/downstream/RECORD.md) · [MIT 许可](LICENSE)
+**独立维护版** · [English](README.md) · [逐项记录和统计口径](docs/downstream/RECORD.md) · [许可范围](LICENSE-APPLICATION.md)
+
+**Lyomenos 分层许可。** [SLL 1.0](LICENSE) 适用于有权授权并按该许可提供的 Lyomenos 原创增量。Hermes 上游材料保留 [MIT 许可](LICENSES/MIT-NousResearch.txt)，第三方组件沿用各自条款。[此前有效授权](LICENSE-HISTORY.md)继续有效。
 
 Nous Research 在[宣布融资 9,000 万美元](https://nousresearch.com/a-note-on-our-fundraise)时，称自己一向善于用更少的投入交付更多成果。同一篇公告稍后交代了部分投入的来源：“Thousands of contributors have since helped build it.”
 

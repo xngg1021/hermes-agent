@@ -215,6 +215,6 @@ scripts/run_tests.sh
 
 ## Licencia
 
-MIT — ver [LICENSE](LICENSE).
+Hermes original: [MIT](LICENSES/MIT-NousResearch.txt). Para las nuevas contribuciones de Lyomenos, consulte el [alcance de SLL 1.0](LICENSE-APPLICATION.md). Los componentes de terceros conservan sus propias licencias.
 
 Creado por [Nous Research](https://nousresearch.com).

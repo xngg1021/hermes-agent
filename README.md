@@ -1,6 +1,8 @@
 # Hermes Agent · The other side of the balance sheet
 
-**Independent maintenance fork** · [中文](README.zh-CN.md) · [Evidence and counting rules](docs/downstream/RECORD.md) · [MIT](LICENSE)
+**Independent maintenance fork** · [中文](README.zh-CN.md) · [Evidence and counting rules](docs/downstream/RECORD.md) · [License scope](LICENSE-APPLICATION.md)
+
+**Lyomenos licensing.** [SLL 1.0](LICENSE) covers authorized new Lyomenos contributions. [Hermes MIT](LICENSES/MIT-NousResearch.txt) and separate component notices still apply to their respective material. The [pre-adoption snapshot](LICENSE-HISTORY.md) keeps its existing grants.
 
 In its [announcement of a $90 million round](https://nousresearch.com/a-note-on-our-fundraise), Nous Research says it has “always delivered more with less.” Further down the page, the company identifies one of its suppliers: “Thousands of contributors have since helped build it.”
 

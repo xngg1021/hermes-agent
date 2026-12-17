@@ -14,8 +14,19 @@ readme = "README.md"
 # build. Raise the ceiling once our Rust transitives ship cp314 wheels.
 requires-python = ">=3.11,<3.14"
 authors = [{ name = "Nous Research" }]
-license = "MIT"
-license-files = ["LICENSE"]
+# Different components, not a choice of terms. See LICENSE-APPLICATION.md.
+license = "MIT AND Apache-2.0 AND LicenseRef-Source-Lineage-1.0"
+license-files = [
+    "LICENSE",
+    "LICENSES/MIT-NousResearch.txt",
+    "LICENSE-APPLICATION.md",
+    "LICENSE-HISTORY.md",
+    "SOURCE-LINEAGE.md",
+    "SLL-APPLICATION.json",
+    "plugins/hermes-achievements/LICENSE",
+    "plugins/security-guidance/LICENSE",
+    "plugins/security-guidance/NOTICE",
+]
 dependencies = [
   # Core — every direct dep is exact-pinned to ==X.Y.Z (no ranges).
   # Rationale: ranges allow PyPI to ship a fresh version of a transitive

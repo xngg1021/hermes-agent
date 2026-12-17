@@ -599,4 +599,8 @@ test(tools): añadir tests unitarios para file_operations
 
 ## Licencia
 
-Al contribuir, aceptas que tus contribuciones serán licenciadas bajo la [Licencia MIT](LICENSE).
+Esta sección se aplica a **Lyomenos**. El proyecto original establece sus propias condiciones.
+
+Para nuevas aportaciones originales posteriores a la adopción, confirma en la solicitud que tienes autorización y que ofreces esas aportaciones bajo [SLL 1.0](LICENSE), según el [alcance publicado](LICENSE-APPLICATION.md). Conservas la titularidad. No se exige cesión de derechos de autor ni autorización general para cambiar la licencia.
+
+Para material importado o adaptado, identifica el origen, la revisión, los archivos y los cambios. Conserva la [licencia MIT de Hermes](LICENSES/MIT-NousResearch.txt) y los avisos de terceros. Separa las nuevas aportaciones del material existente e indica cualquier excepción antes de la revisión. Deben aclararse los derechos antes de integrar los cambios. El silencio y los envíos anteriores no constituyen una nueva autorización.

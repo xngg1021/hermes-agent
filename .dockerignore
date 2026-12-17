@@ -58,6 +58,10 @@ htmlcov/
 
 # Documentation
 *.md
+# Legal notices referenced by PEP 639 must reach the editable install.
+!LICENSE-APPLICATION.md
+!LICENSE-HISTORY.md
+!SOURCE-LINEAGE.md
 
 # Runtime data (bind-mounted at /opt/data; must not leak into build context)
 data/

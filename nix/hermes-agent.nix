@@ -265,7 +265,17 @@ stdenv.mkDerivation (finalAttrs: {
     description = "AI agent with advanced tool-calling capabilities";
     homepage = "https://github.com/NousResearch/hermes-agent";
     mainProgram = "hermes";
-    license = licenses.mit;
+    # Separate rights layers in the combined distribution.
+    license = [
+      licenses.mit
+      licenses.asl20
+      {
+        shortName = "LicenseRef-Source-Lineage-1.0";
+        fullName = "Source Lineage License 1.0";
+        url = "https://github.com/xngg1021/lyomenos/blob/main/LICENSE-APPLICATION.md";
+        redistributable = true;
+      }
+    ];
     platforms = platforms.unix;
   };
 })
