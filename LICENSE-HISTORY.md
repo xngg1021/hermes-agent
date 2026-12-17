@@ -9,6 +9,10 @@
 
 ## First application
 
+- First SLL application commit: [`6e643607de10dfd45a03a9d422a7bd9b93fa4cd7`](https://github.com/xngg1021/lyomenos/commit/6e643607de10dfd45a03a9d422a7bd9b93fa4cd7).
+- First application tree: `f1b9cfeaaa073741c0af1d881bc7c6d8e823d8ce`.
+- The two identifiers above refer to the adoption, not to this later documentation receipt.
+
 The direct child of the commit above that first contains this notice applies [SLL 1.0](LICENSE) to the authorized new layer only. It does not rewrite earlier commits or change existing releases, tags or unrelated lines of development. This boundary is defined by ancestry and source, not by wall-clock date. For example, a later import of earlier MIT work is still MIT.
 
 [Scope](LICENSE-APPLICATION.md) · [Source lineage](SOURCE-LINEAGE.md) · [Machine-readable record](SLL-APPLICATION.json)

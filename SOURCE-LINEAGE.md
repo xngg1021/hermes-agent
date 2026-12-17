@@ -8,6 +8,12 @@
 
 The source snapshot of the upstream parent has tree `bbac2da3f171f02cc3419b7c7952ba3e59b5b96b`. The pre-application tree is `1ee7e3e58db6a480a61abc9e5afb79c3b39f6cdc`. Git history remains the record of changes and authorship claims, not a transfer of title.
 
+## Adoption record
+
+- First SLL application commit: [`6e643607de10dfd45a03a9d422a7bd9b93fa4cd7`](https://github.com/xngg1021/lyomenos/commit/6e643607de10dfd45a03a9d422a7bd9b93fa4cd7).
+- First application tree: `f1b9cfeaaa073741c0af1d881bc7c6d8e823d8ce`.
+- The two identifiers above refer to the adoption, not to this later documentation receipt.
+
 ## License text provenance
 
 The [exact English text](LICENSE) matches the [public SLL 1.0 copy](https://github.com/xngg1021/academic-research-kernel/blob/fbac2a6b8d43a67bac6e809289b9b472e871df26/LICENSE) at commit `fbac2a6b8d43a67bac6e809289b9b472e871df26`, Git blob `d24b763a2d3ecbc13c21760c60345b8e9adff33d`, SHA-256 `f6c982dafe666ceb2b01df4bc4f146e4facbd6f62753b7ae4cfd324f1db7cda6`. This identifies the source of the license text only, not a code dependency or an assignment of rights.

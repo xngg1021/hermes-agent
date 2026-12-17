@@ -18,9 +18,9 @@
   "application_notice": "LICENSE-APPLICATION.md",
   "history": "LICENSE-HISTORY.md",
   "source_lineage": "SOURCE-LINEAGE.md",
-  "application_commit": null,
-  "application_tree": null,
-  "boundary_state": "first-application",
+  "application_commit": "6e643607de10dfd45a03a9d422a7bd9b93fa4cd7",
+  "application_tree": "f1b9cfeaaa073741c0af1d881bc7c6d8e823d8ce",
+  "boundary_state": "recorded",
   "boundary_record_rule": "First application is the immediate child of pre_application_commit on main introducing this notice. A subsequent receipt records its commit and tree without self-reference.",
   "coverage": "Only authorized, copyrightable new Lyomenos contributions offered under SLL 1.0 from this adoption, including the new scope and lineage notices. Mixed files are resolved by origin.",
   "exclusions": [
