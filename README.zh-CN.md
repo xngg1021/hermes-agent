@@ -1,208 +1,70 @@
-<p align="center">
-  <img src="assets/banner.png" alt="Hermes Agent" width="100%">
-</p>
+# Hermes Agent：资产负债表的另一面
 
-# Hermes Agent ☤
+**独立维护版** · [English](README.md) · [逐项记录和统计口径](docs/downstream/RECORD.md) · [MIT 许可](LICENSE)
 
-<p align="center">
-  <a href="https://hermes-agent.nousresearch.com/docs/"><img src="https://img.shields.io/badge/Docs-hermes--agent.nousresearch.com-FFD700?style=for-the-badge" alt="Documentation"></a>
-  <a href="https://discord.gg/NousResearch"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
-  <a href="https://github.com/NousResearch/hermes-agent/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License: MIT"></a>
-  <a href="https://nousresearch.com"><img src="https://img.shields.io/badge/Built%20by-Nous%20Research-blueviolet?style=for-the-badge" alt="Built by Nous Research"></a>
-  <a href="README.md"><img src="https://img.shields.io/badge/Lang-English-lightgrey?style=for-the-badge" alt="English"></a>
-  <a href="README.ur-pk.md"><img src="https://img.shields.io/badge/Lang-اردو-green?style=for-the-badge" alt="اردو"></a>
-</p>
+Nous Research 在[宣布融资 9,000 万美元](https://nousresearch.com/a-note-on-our-fundraise)时，称自己一向善于用更少的投入交付更多成果。同一篇公告稍后交代了部分投入的来源：“Thousands of contributors have since helped build it.”
 
-**由 [Nous Research](https://nousresearch.com) 构建的自进化 AI 代理。** 它是唯一内置学习闭环的智能代理——从经验中创建技能，在使用中改进技能，主动持久化知识，搜索过往对话，并在跨会话中逐步构建对你的深度理解。可以在 $5 的 VPS 上运行，也可以在 GPU 集群上运行，或者使用几乎零成本的 Serverless 基础设施。它不绑定你的笔记本——你可以在 Telegram 上与它对话，而它在云端 VM 上工作。
+这笔账里有一小部分，恰好由我们经手。
 
-支持任意模型——[Nous Portal](https://portal.nousresearch.com)、[OpenRouter](https://openrouter.ai)（200+ 模型）、[NVIDIA NIM](https://build.nvidia.com)（Nemotron）、[小米 MiMo](https://platform.xiaomimimo.com)、[z.ai/GLM](https://z.ai)、[Kimi/Moonshot](https://platform.moonshot.ai)、[MiniMax](https://www.minimax.io)、[Hugging Face](https://huggingface.co)、OpenAI，或自定义端点。使用 `hermes model` 即可切换——无需改代码，无锁定。
+9 月 16 日，我们[报告了 Windows 网关的一次停机](https://github.com/NousResearch/hermes-agent/issues/112628)。在整整 **2 小时 33 分钟**里，系统没有发出任何警报。10 月 29 日，我们[审查了别人提交的恢复补丁](https://github.com/NousResearch/hermes-agent/pull/112638#issuecomment-6491572956)，列出四处问题。按补丁当时的逻辑，用户亲手关闭的网关，也有机会享受自动抢救。
 
-<table>
-<tr><td><b>真正的终端界面</b></td><td>完整的 TUI，支持多行编辑、斜杠命令自动补全、对话历史、中断重定向和流式工具输出。</td></tr>
-<tr><td><b>随你所在</b></td><td>Telegram、Discord、Slack、WhatsApp、Signal 和 CLI——全部从单个网关进程运行。语音备忘录转写、跨平台对话连续性。</td></tr>
-<tr><td><b>闭环学习</b></td><td>代理管理记忆并定期自我提醒。复杂任务后自动创建技能。技能在使用中自我改进。FTS5 会话搜索配合 LLM 摘要实现跨会话回溯。<a href="https://github.com/plastic-labs/honcho">Honcho</a> 辩证式用户建模。兼容 <a href="https://agentskills.io">agentskills.io</a> 开放标准。</td></tr>
-<tr><td><b>定时自动化</b></td><td>内置 cron 调度器，支持向任何平台投递。日报、夜间备份、周审计——全部用自然语言描述，无人值守运行。</td></tr>
-<tr><td><b>委派与并行</b></td><td>生成隔离子代理处理并行工作流。编写 Python 脚本通过 RPC 调用工具，将多步管道压缩为零上下文开销的轮次。</td></tr>
-<tr><td><b>随处运行</b></td><td>六种终端后端——本地、Docker、SSH、Daytona、Singularity 和 Modal。Daytona 和 Modal 提供 Serverless 持久化——代理环境空闲时休眠、按需唤醒，空闲期间几乎零成本。$5 VPS 或 GPU 集群都能跑。</td></tr>
-<tr><td><b>研究就绪</b></td><td>批量轨迹生成、轨迹压缩——用于训练下一代工具调用模型。</td></tr>
-</table>
+17 天后，[分诊系统向我们介绍了这份补丁](https://github.com/NousResearch/hermes-agent/issues/112628#issuecomment-6898117881)。截至 12 月 18 日，[这份 PR](https://github.com/NousResearch/hermes-agent/pull/112638) 仍然开放。GitHub 上没有正式评审和行内评论。讨论区里唯一的普通评论，恰好就是我们那份列出四处问题的审查意见。
 
----
+上游免费提供了一次转诊。接诊的还是我们自己。
 
-## 快速安装
+## 工单关闭以后，业务照常营业
 
-```bash
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
-```
+[统一网关追踪单](https://github.com/NousResearch/hermes-agent/issues/134889)在 10 月 21 日关闭。11 月 3 日，我们报告终端会话选择器的问题。[分诊回复](https://github.com/NousResearch/hermes-agent/issues/148413#issuecomment-6615283192)的第一句话是“Tracked in #134889”。我们报案时，受理此案的工单已经结案十三天。
 
-支持 Linux、macOS、WSL2 和 Android (Termux)。安装程序会自动处理平台特定的配置。
+我们逐条核对了 10 月 22 日至 12 月 16 日新建的工单，找出 **[653 张不同的 Issue](docs/downstream/tracker.csv)**，回复均以同一句话开头，并带有与本单编号一致的 Argus 标记。[最后一例](https://github.com/NousResearch/hermes-agent/issues/159231#issuecomment-7657321011)出现在 12 月 12 日。旧单关闭后仍可补充记录。至于我们的三个问题，社区贡献者把它们分别编入了[另一张追踪单的 LC-51 至 LC-53](https://github.com/NousResearch/hermes-agent/issues/143547#issuecomment-6365457002)。分诊回复给出了旧地址，三个新编号一个也没给。
 
-> **Android / Termux：** 已测试的手动安装路径请参考 [Termux 指南](https://hermes-agent.nousresearch.com/docs/getting-started/termux)。在 Termux 上，Hermes 会安装精选的 `.[termux]` 扩展，因为完整的 `.[all]` 扩展会拉取 Android 不兼容的语音依赖。
->
-> **Windows：** 在 PowerShell 中运行：
-> ```powershell
-> iex (irm https://hermes-agent.nousresearch.com/install.ps1)
-> ```
-> 安装完成后，可能需要重启终端，然后运行 `hermes` 开始对话。
+后来上游[给网关增加了翻页能力](https://github.com/NousResearch/hermes-agent/pull/152645)。到 v1.0.6，网关[已经能返回下一页游标](https://github.com/NousResearch/hermes-agent/blob/bfc3c81caa2837c53baa6930c3c9a458b1c0acc0/gateway/session_listing.py#L168-L175)，[终端选择器](https://github.com/NousResearch/hermes-agent/blob/bfc3c81caa2837c53baa6930c3c9a458b1c0acc0/ui-tui/src/components/activeSessionSwitcher.tsx#L386-L394)仍然只取 200 条已存会话，整份文件没有读取这个游标。第 201 条历史可以好好地躺在数据库里。用户能不能从这个入口把它找回来，另当别论。
 
-安装后：
+## 谁给改动签字
 
-```bash
-source ~/.bashrc    # 重新加载 shell（或: source ~/.zshrc）
-hermes              # 开始对话！
-```
+9 月 19 日，[一份 PR](https://github.com/NousResearch/hermes-agent/pull/115986) 改了全局压缩默认值。作者用了 59 分 18 秒合并自己的改动。按该 PR 给出的示例，一百万 token 窗口原先默认在 50 万触发压缩，新上限把触发点提前到 25.6 万。页面上没有普通评论，也没有正式评审或行内评论。我们[质疑了这个数字的依据](https://github.com/NousResearch/hermes-agent/issues/125235)。上游在不到 19 小时后[恢复了原先的默认行为](https://github.com/NousResearch/hermes-agent/pull/126064)，并引用了两份报告。纠错很快。只是到我们开始核算这项改动的成本时，新默认值早已进了主线。
 
----
+我们核对了 2026 年 12 月 10 日至 16 日七个完整 UTC 日的公开记录。
 
-## 快速入门
+| 公开记录 | 数量 | 统计口径 |
+|---|---:|---|
+| [合入主线](docs/downstream/merges.csv) | 1,155 | 742 份 PR 的作者和合并者为同一账号。另有一份缺少合并者字段。 |
+| 同账号合并，且正式评审和行内讨论均为零 | 193 | 其中 157 份在合并前及合并当刻，仅有 GitHub 标为 Bot 的账号发表普通评论。 |
+| 启用 GitHub 原生自动合并 | 13 份 | 记录共含 16 次开启和 3 次关闭。13 份的启用账号均为 `c2h5oh`。[实例](https://github.com/NousResearch/hermes-agent/pull/170146) |
+| [关闭且未直接合并](docs/downstream/closures.csv) | 820 | 所有目标分支合计。普通账号自关 479 份，机器人自关 149 份，其他普通账号关闭 191 份，1 份未能确认关闭者。 |
 
-```bash
-hermes              # 交互式 CLI — 开始对话
-hermes model        # 选择 LLM 提供商和模型
-hermes tools        # 配置启用的工具
-hermes config set   # 设置单个配置项
-hermes gateway      # 启动消息网关（Telegram、Discord 等）
-hermes setup        # 运行完整设置向导（一次性配置所有内容）
-hermes claw migrate # 从 OpenClaw 迁移（如果来自 OpenClaw）
-hermes update       # 更新到最新版本
-hermes doctor       # 诊断问题
-```
+GitHub 将其中 **778** 次主线合并记在 `teknium1` 名下，**374** 份出自该账号自己。其中 **117** 份既没有正式评审，也没有行内讨论，合并时普通评论区里只有机器人。该账号还关闭了 177 份未直接合并的 PR，其中 147 份由其他账号提交。**上述 13 份原生自动合并记录里，没有一份由 `teknium1` 启用。** 账号名能说明动作归在谁名下，无法说明是谁点了鼠标，或账号背后是否运行了脚本。公开页面也看不到内部评审。
 
-📖 **[完整文档 →](https://hermes-agent.nousresearch.com/docs/)**
+这批记录中，机器人作为关闭者时，关的全是自己开的 PR。[一位 Windows 补丁作者为了腾出提交名额而撤单](https://github.com/NousResearch/hermes-agent/pull/98425#issuecomment-6266539141)，[另一位作者的工作则通过新 PR 获得了共同署名](https://github.com/NousResearch/hermes-agent/pull/90148#issuecomment-7573737229)。两份原提案在 GitHub 上得到相同的结局。拿关单量当交付量，连这两件事都分不开。
 
----
+### 一个字节的结案陈词
 
-## 省去到处收集 API Key — Nous Portal
+4 月 27 日，`teknium1` 关闭了[署名争议工单 #10232](https://github.com/NousResearch/hermes-agent/issues/10232)。5 月 17 日 04:55:16 UTC，[另一张工单的回复](https://github.com/NousResearch/hermes-agent/issues/27266#issuecomment-4469388638)把读者指向 #10232 和 #17688。**34 分 46 秒后**，`teknium1` 把 #10232 的标题改成了一个英文句点。如今正文也是一个句点。时间线能确认标题的修改者，不能据此认定谁修改了正文。
 
-Hermes 始终允许你使用任意服务商，这点不会改变。但如果你不想为模型、网页搜索、图像生成、TTS、云浏览器分别去申请五个不同的 API Key，**[Nous Portal](https://portal.nousresearch.com)** 用一个订阅就能覆盖全部：
+这些记录不足以裁定抄袭指控。我们可以确认，链接至今有效，读者点进去就能看见那个句点。
 
-- **300+ 模型** — 用 `/model <name>` 随时切换
-- **Tool Gateway** — 网页搜索（Firecrawl）、图像生成（FAL）、文本转语音（OpenAI）、云浏览器（Browser Use），全部通过订阅托管。无需额外注册任何账户。
+## 正式版的例外条款
 
-全新安装时一条命令即可：
+12 月 8 日，Nous [宣布结束测试期](https://x.com/NousResearch/status/2130395444509323555)。[1.0.0 发行说明](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0)列出自 0.23.0 起合并的约 5,345 份 PR，并说明约一半是插件目录条目。同一份说明披露了两项测试豁免。从 1.0.0 到 1.0.6，[七个正式版本](docs/downstream/waivers.csv)中有五个披露了豁免，涉及 **11 个测试任务**，其中 7 项人工豁免，4 项自动豁免。一次故障可能影响多个测试任务。
 
-```bash
-hermes setup --portal
-```
+最值得读的发行说明写在[豁免程序](https://github.com/NousResearch/hermes-agent/blob/bfc3c81caa2837c53baa6930c3c9a458b1c0acc0/scripts/releases/waiver.py#L1-L17)里。符合条件的测试失败后，发布检查可以不重跑就放行。构建失败不享受这项待遇，发布者也必须明确接受自动豁免。上游公开了例外，用户还需要知道另一件事：准备装到自己机器上的那个版本，究竟在哪一次替代测试中通过了原来的验收条件？
 
-它会通过 OAuth 登录、把 Nous 设为推理服务商，并启用 Tool Gateway。随时用 `hermes portal info` 查看路由状态。完整说明见 [Tool Gateway 文档](https://hermes-agent.nousresearch.com/docs/user-guide/features/tool-gateway)。
+## 隐私得了 A。请把评语也印出来。
 
-你随时可以按工具单独切回自己的 API Key — Gateway 是按工具粒度生效的，不是一刀切。
+11 月 25 日，Teknium [在 X 写道](https://x.com/Teknium/status/2125535756005544305)：“Glad to see we get an A for respecting user privacy in Hermes :)” [这份覆盖 25 个项目的静态审计](https://github.com/millZach/ai-agent-telemetry-audit/blob/ac22cc8bb0b5ad9c660381dde4fae52d18f2ade1/README.md#L33-L57)确实给了 Hermes 一个 A，另有两个项目同获 A。给出这个等级的[同一份报告](https://github.com/millZach/ai-agent-telemetry-audit/blob/ac22cc8bb0b5ad9c660381dde4fae52d18f2ade1/audits/hermes.md)，第 2 节记录了工作区以外的读取，第 6 节直接指出 FAQ 的说法有误。我们查到的[官方全球第一宣传](https://x.com/NousResearch/status/2052904761087729897)指 OpenRouter 的 token 用量。
 
----
+[v1.0.6 的 FAQ](https://github.com/NousResearch/hermes-agent/blob/bfc3c81caa2837c53baa6930c3c9a458b1c0acc0/apps/docs/content/en/reference/faq.md#L56-L59) 写着：“Hermes Agent does not collect telemetry, usage data, or analytics.” [默认配置](https://github.com/NousResearch/hermes-agent/blob/bfc3c81caa2837c53baa6930c3c9a458b1c0acc0/hermes_cli/config_defaults.py#L2270-L2274)能支持一句更精确的话：共享指标的采集与发送**默认关闭**。用户同意发送以后，[数据包带有持久的随机智能体标识](https://github.com/NousResearch/hermes-agent/blob/bfc3c81caa2837c53baa6930c3c9a458b1c0acc0/apps/docs/content/en/developer-guide/relay-shared-metrics.md#L1223-L1243)。用户关掉发送开关并不能撤回已交出去的数据，[服务端删除需要操作人员介入](https://github.com/NousResearch/hermes-agent/blob/bfc3c81caa2837c53baa6930c3c9a458b1c0acc0/apps/docs/content/en/developer-guide/relay-shared-metrics.md#L1334-L1344)。在英文里，写清楚这一区别只需加上 *by default* 两个词。上游为此写了整篇技术附录。
 
-## CLI 与消息平台 快速对照
+在 [Windows 报告](https://github.com/NousResearch/hermes-agent/issues/97898)中，我们只是要找一个代码仓库，iCloud 照片却开始以约 53 MB/s 的速度下载。数据流向是云端到电脑。另一份[模型目录报告](https://github.com/NousResearch/hermes-agent/issues/161554)涉及本地缓存为了判断是否失效而读取凭据文件内容。用户关掉自动接管登录的选项，仍需单独查明程序会打开哪些文件。[后台推理](docs/downstream/PRIVACY.md)又有自己的开关。[模型服务商的存储规则](https://github.com/NousResearch/hermes-agent/issues/164199)和 [Portal 的合同授权](https://portal.nousresearch.com/terms)也各有适用范围。我们没有证据证明 Nous 收到了这些照片或凭据文件。
 
-Hermes 有两种入口：用 `hermes` 启动终端 UI，或运行网关从 Telegram、Discord、Slack、WhatsApp、Signal 或 Email 与之对话。进入对话后，许多斜杠命令在两种界面中通用。
+我们检查这台 Mac 时，共享指标的待发队列为空。历史用量表里却有后台复盘、标题生成和命令审批等模型任务记录。这些功能各有开关。遥测队列里没有东西，回答不了哪一个模型看过会话这个问题。
 
-| 操作 | CLI | 消息平台 |
-|------|-----|----------|
-| 开始对话 | `hermes` | 运行 `hermes gateway setup` + `hermes gateway start`，然后给机器人发消息 |
-| 开始新对话 | `/new` 或 `/reset` | `/new` 或 `/reset` |
-| 更换模型 | `/model [provider:model]` | `/model [provider:model]` |
-| 设置人格 | `/personality [name]` | `/personality [name]` |
-| 重试或撤销上一轮 | `/retry`、`/undo` | `/retry`、`/undo` |
-| 压缩上下文 / 查看用量 | `/compress`、`/usage`、`/insights [--days N]` | `/compress`、`/usage`、`/insights [days]` |
-| 浏览技能 | `/skills` 或 `/<skill-name>` | `/skills` 或 `/<skill-name>` |
-| 中断当前工作 | `Ctrl+C` 或发送新消息 | `/stop` 或发送新消息 |
-| 平台特定状态 | `/platforms` | `/status`、`/sethome` |
+[Portal 条款第 12.3(c) 节](https://portal.nousresearch.com/terms)保留了向第三方提供约定范围内数据的权利，后两款另列限制与例外。[隐私模式](https://portal.nousresearch.com/privacy)也未约束所有下游服务。合同授权不能证明某次传输确实发生。我们质疑的是，用户为什么得把常见问题、路由文档和服务条款逐条对照，才能弄明白自己究竟拒绝了什么。
 
-完整命令列表请参阅 [CLI 指南](https://hermes-agent.nousresearch.com/docs/user-guide/cli) 和 [消息网关指南](https://hermes-agent.nousresearch.com/docs/user-guide/messaging)。
+## 我们为什么保留这个 Fork
 
----
+我们提交的 [16 张工单](docs/downstream/CASES.md)里，有些换来了值得保留的修复。停机损失由我们承担，复现和审查也是我们做的，唯独排期不由我们决定。MIT 许可证允许我们把这项决定权一并拿回来。
 
-## 文档
+我们希望以后每次发布都能回答当初报案的人。用户主动停掉的网关能否保持停机？终端能否找回第 201 条会话？用户拒绝授权后，程序是否真的停止了界面所指的那次读取或发送？这些是本 Fork 的[验收要求](docs/downstream/PRIVACY.md#acceptance)，现有分支尚未逐项验收。
 
-所有文档位于 **[hermes-agent.nousresearch.com/docs](https://hermes-agent.nousresearch.com/docs/)**：
-
-| 章节 | 内容 |
-|------|------|
-| [快速开始](https://hermes-agent.nousresearch.com/docs/getting-started/quickstart) | 安装 → 设置 → 2 分钟内开始首次对话 |
-| [CLI 使用](https://hermes-agent.nousresearch.com/docs/user-guide/cli) | 命令、快捷键、人格、会话 |
-| [配置](https://hermes-agent.nousresearch.com/docs/user-guide/configuration) | 配置文件、提供商、模型、所有选项 |
-| [消息网关](https://hermes-agent.nousresearch.com/docs/user-guide/messaging) | Telegram、Discord、Slack、WhatsApp、Signal、Home Assistant |
-| [安全](https://hermes-agent.nousresearch.com/docs/user-guide/security) | 命令审批、DM 配对、容器隔离 |
-| [工具与工具集](https://hermes-agent.nousresearch.com/docs/user-guide/features/tools) | 40+ 工具、工具集系统、终端后端 |
-| [技能系统](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills) | 过程记忆、技能中心、创建技能 |
-| [记忆](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory) | 持久记忆、用户画像、最佳实践 |
-| [MCP 集成](https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp) | 连接任意 MCP 服务器扩展能力 |
-| [定时调度](https://hermes-agent.nousresearch.com/docs/user-guide/features/cron) | 定时任务与平台投递 |
-| [上下文文件](https://hermes-agent.nousresearch.com/docs/user-guide/features/context-files) | 影响每次对话的项目上下文 |
-| [架构](https://hermes-agent.nousresearch.com/docs/developer-guide/architecture) | 项目结构、代理循环、关键类 |
-| [贡献](https://hermes-agent.nousresearch.com/docs/developer-guide/contributing) | 开发设置、PR 流程、代码风格 |
-| [CLI 参考](https://hermes-agent.nousresearch.com/docs/reference/cli-commands) | 所有命令和标志 |
-| [环境变量](https://hermes-agent.nousresearch.com/docs/reference/environment-variables) | 完整环境变量参考 |
-
----
-
-## 从 OpenClaw 迁移
-
-如果你来自 OpenClaw，Hermes 可以自动导入你的设置、记忆、技能和 API 密钥。
-
-**首次安装时：** 安装向导（`hermes setup`）会自动检测 `~/.openclaw` 并在配置开始前提供迁移选项。
-
-**安装后任意时间：**
-
-```bash
-hermes claw migrate              # 交互式迁移（完整预设）
-hermes claw migrate --dry-run    # 预览将要迁移的内容
-hermes claw migrate --preset user-data   # 仅迁移用户数据，不含密钥
-hermes claw migrate --overwrite  # 覆盖已有冲突
-```
-
-导入内容：
-- **SOUL.md** — 人格文件
-- **记忆** — MEMORY.md 和 USER.md 条目
-- **技能** — 用户创建的技能 → `~/.hermes/skills/openclaw-imports/`
-- **命令白名单** — 审批模式
-- **消息设置** — 平台配置、允许用户、工作目录
-- **API 密钥** — 白名单中的密钥（Telegram、OpenRouter、OpenAI、Anthropic、ElevenLabs）
-- **TTS 资产** — 工作区音频文件
-- **工作区指令** — AGENTS.md（使用 `--workspace-target`）
-
-使用 `hermes claw migrate --help` 查看所有选项，或使用 `openclaw-migration` 技能进行交互式代理引导迁移（含干运行预览）。
-
----
-
-## 贡献
-
-欢迎贡献！请参阅 [贡献指南](https://hermes-agent.nousresearch.com/docs/developer-guide/contributing) 了解开发设置、代码风格和 PR 流程。
-
-贡献者快速开始——使用标准安装器，然后在它创建的完整 git checkout 中开发：
-`$HERMES_HOME/hermes-agent`（通常是 `~/.hermes/hermes-agent`）。这会匹配
-`hermes update`、托管 venv、lazy dependencies、gateway 和 docs tooling 使用的布局。
-
-```bash
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
-cd "${HERMES_HOME:-$HOME/.hermes}/hermes-agent"
-uv pip install -e ".[all,dev]"
-scripts/run_tests.sh
-```
-
-手动克隆备用路径（用于一次性 clone / CI，或你明确不想使用 managed install layout 时）：
-
-```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh
-uv venv venv --python 3.11
-source venv/bin/activate
-uv pip install -e ".[all,dev]"
-python -m pytest tests/ -q
-```
-
----
-
-## 社区
-
-- 💬 [Discord](https://discord.gg/NousResearch)
-- 📚 [技能中心](https://agentskills.io)
-- 🐛 [问题反馈](https://github.com/NousResearch/hermes-agent/issues)
-- 💡 [讨论区](https://github.com/NousResearch/hermes-agent/discussions)
-- 🔌 [HermesClaw](https://github.com/AaronWong1999/hermesclaw) — 社区微信桥接：在同一微信账号上运行 Hermes Agent 和 OpenClaw。
-
----
-
-## 许可证
-
-MIT — 详见 [LICENSE](LICENSE)。
-
-由 [Nous Research](https://nousresearch.com) 构建。
+[证据与统计方法](docs/downstream/RECORD.md) · [1.0 工单](docs/downstream/release-tickets.csv) · [隐私与数据流](docs/downstream/PRIVACY.md) · [公开发言索引](docs/downstream/participation.csv)
