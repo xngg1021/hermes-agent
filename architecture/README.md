@@ -1,7 +1,8 @@
 # Lyomenos Genesis
 
-This branch adds an independently runnable Python kernel. The original Hermes
-launchers, setup script and state are not part of the new kernel. Do not point
+Use the [Rust candidate](../genesis-rs/README.md) for native execution or the
+Python reference below. Both own their own execution loop and share a Genesis
+journal format. The original Hermes launchers and state stay separate. Do not point
 the journal at a Hermes database. Use an ordinary persistent filesystem path.
 The driver rejects `:memory:`, `./:memory:` and `file:` URIs before opening
 SQLite (CLI exit 5). Use a private, writable directory: task input,
@@ -9,7 +10,7 @@ call arguments and observations are stored as plaintext. Use a separate journal
 per trust boundary. The command does not load credentials, a model, or a network
 service. `report` is a deterministic two-tool workload, not an LLM response.
 
-## Run without installing Hermes
+## Run the Python reference without installing Hermes
 
 From the repository root, with Python 3.11–3.13 and SQLite support:
 

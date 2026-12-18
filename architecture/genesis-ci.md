@@ -2,8 +2,9 @@
 
 The [workflow](../.github/workflows/genesis.yml) checks pushes to `architecture/genesis`
 and pull requests targeting that branch. It runs the same check on standard Linux,
-Windows and macOS runners with CPython 3.11, 3.12 and 3.13. `Genesis required` fails
-unless the matrix succeeds. Requiring that check in branch rules is a separate
+Windows and macOS runners with CPython 3.11, 3.12 and 3.13. A separate Rust job
+on each OS uses CPython 3.12 for handoff tests. `Genesis required` fails unless
+both matrices succeed. Requiring that check in branch rules is a separate
 repository setting. The workflow does not run the legacy Hermes integration suite.
 
 Run one cell locally from a clean checkout with Git line-ending conversion disabled:
@@ -12,9 +13,9 @@ Run one cell locally from a clean checkout with Git line-ending conversion disab
 python -ISB -X utf8 -W error verification/ci_genesis.py
 ```
 
-The test process needs Python with SQLite, not the Hermes environment. CI checks out
+The reference check needs Python with SQLite, not the Hermes environment. CI checks out
 only the kernel, checks, tests and license inputs. It does not upload artifacts,
-use a dependency cache, read model credentials or call a model. Each cell prints
+use an Actions cache, read model credentials or call a model. Each Python cell prints
 the digest of the standalone executable. See [the CLI guide](README.md) to run it.
 
 ## What fails the check
@@ -37,15 +38,15 @@ the digest of the standalone executable. See [the CLI guide](README.md) to run i
 
 ## Language boundary
 
-Python currently owns the state machine and orchestration. SQLite is a driver.
-A different implementation can start by replaying the included trace: each row
+The [Rust candidate](../genesis-rs/README.md) and Python reference both implement
+the state machine and orchestration. SQLite is a driver. Each trace row
 contains revision, event kind, tool and value. The input includes multibyte UTF-8;
 its character count and byte count differ. The two operations consume two calls.
 Reading the completed task must not add a sixth event.
 
-A Rust candidate should first match the same transitions, including invalid histories,
-budget exhaustion, cancellation, stale revisions and uncertain external effects.
-Compare cold start, replay latency, peak memory and concurrent writes on identical
-workloads. Measure serialization and database time separately. Until those comparisons
-justify a switch, the Python kernel stays the reference. A TypeScript client should
-consume results through an interface rather than write directly to the journal.
+`verification/check_rust.py` checks the seven workspace crates and their direct
+dependencies against the role policy. It checks test dependencies too. Cargo
+fetches the locked graph before the offline build. `verification/compare_genesis.py`
+exercises the native CLI and Python archive in both directions, including invalid
+histories, stale revisions, cancellation and failed observation commits. The
+[benchmark](../verification/benchmark_genesis.py) is opt-in; timing is not a CI gate.

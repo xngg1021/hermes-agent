@@ -1,0 +1,13 @@
+[package]
+name = "lyomenos-ports"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license-file.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+lyomenos-contracts = { path = "../contracts" }

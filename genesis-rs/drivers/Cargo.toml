@@ -1,0 +1,16 @@
+[package]
+name = "lyomenos-drivers"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license-file.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+lyomenos-contracts = { path = "../contracts" }
+lyomenos-ports = { path = "../ports" }
+rusqlite = { version = "0.37", features = ["bundled"] }
+sha2 = "0.10"

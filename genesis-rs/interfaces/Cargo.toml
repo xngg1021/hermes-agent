@@ -1,0 +1,15 @@
+[package]
+name = "lyomenos-interfaces"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license-file.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+lyomenos-contracts = { path = "../contracts" }
+lyomenos-ports = { path = "../ports" }
+serde_json = "1"

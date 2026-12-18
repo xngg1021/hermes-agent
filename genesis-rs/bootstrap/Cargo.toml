@@ -1,0 +1,23 @@
+[package]
+name = "lyomenos-bootstrap"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license-file.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "lyomenos-genesis"
+path = "src/main.rs"
+
+[dependencies]
+lyomenos-contracts = { path = "../contracts" }
+lyomenos-runtime = { path = "../runtime" }
+lyomenos-drivers = { path = "../drivers" }
+lyomenos-interfaces = { path = "../interfaces" }
+
+[dev-dependencies]
+lyomenos-ports = { path = "../ports" }

@@ -61,9 +61,66 @@ jobs:
           python -ISB -X utf8 -W error verification/ci_genesis.py "$MINOR" "$CELLS" | tee genesis.log
           grep -Fq "GENESIS_OK python=$MINOR " genesis.log
 
+  rust:
+    name: Rust Genesis / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - name: Check out both kernels and the reference inputs
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitattributes
+            /genesis-rs/
+            /lyomenos/
+            /architecture/
+            /verification/
+            /LICENSE
+            /LICENSES/MIT-NousResearch.txt
+            /LICENSE-APPLICATION.md
+            /LICENSE-HISTORY.md
+            /SOURCE-LINEAGE.md
+            /SLL-APPLICATION.json
+      - name: Select reference interpreter
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Prepare the pinned compiler and locked dependencies
+        shell: bash
+        env:
+          RUSTUP_TOOLCHAIN: '1.99.0'
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.99.0 --profile minimal --component rustfmt --component clippy
+          rustc -Vv
+          cargo fetch --locked --manifest-path genesis-rs/Cargo.toml
+      - name: Verify native execution and bidirectional recovery
+        shell: bash
+        env:
+          RUSTUP_TOOLCHAIN: '1.99.0'
+          CARGO_NET_OFFLINE: 'true'
+          CELLS: ${{ strategy.job-total }}
+        run: |
+          set -euo pipefail
+          test "$CELLS" = 3
+          python -ISB -X utf8 -W error verification/check_rust.py | tee rust-genesis.log
+          grep -Fq 'HANDOFF_OK directions=2 paired_inputs=8' rust-genesis.log
+          grep -Fq 'RUST_GENESIS_OK tests=' rust-genesis.log
+
   gate:
     name: Genesis required
-    needs: verify
+    needs: [verify, rust]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     permissions: {}
@@ -72,5 +129,6 @@ jobs:
       - name: Require the entire matrix
         shell: bash
         env:
-          RESULT: ${{ needs.verify.result }}
-        run: test "$RESULT" = success
+          REFERENCE: ${{ needs.verify.result }}
+          NATIVE: ${{ needs.rust.result }}
+        run: test "$REFERENCE" = success && test "$NATIVE" = success
