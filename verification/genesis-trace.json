@@ -1,0 +1,46 @@
+{
+  "format": "genesis.report.v1",
+  "key": "example",
+  "goal": "report",
+  "input": "一二 three",
+  "events": [
+    [
+      1,
+      "requested",
+      "stats",
+      "一二 three"
+    ],
+    [
+      2,
+      "observed",
+      "stats",
+      "characters=8 words=2 bytes=12"
+    ],
+    [
+      3,
+      "requested",
+      "sha256",
+      "一二 three"
+    ],
+    [
+      4,
+      "observed",
+      "sha256",
+      "ccf00e94c4de726c71757e449032d836a410ea7f4f9e6c49b69d62660908615a"
+    ],
+    [
+      5,
+      "completed",
+      "",
+      "characters=8 words=2 bytes=12\nccf00e94c4de726c71757e449032d836a410ea7f4f9e6c49b69d62660908615a"
+    ]
+  ],
+  "final": {
+    "key": "example",
+    "revision": 5,
+    "status": "completed",
+    "calls": 2,
+    "pending": null,
+    "answer": "characters=8 words=2 bytes=12\nccf00e94c4de726c71757e449032d836a410ea7f4f9e6c49b69d62660908615a"
+  }
+}

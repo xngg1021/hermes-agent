@@ -1,0 +1,76 @@
+name: Lyomenos Genesis
+
+on:
+  push:
+    branches: [architecture/genesis]
+  pull_request:
+    branches: [architecture/genesis]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: genesis-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Genesis / ${{ matrix.os }} / ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ['3.11', '3.12', '3.13']
+    steps:
+      - name: Check out kernel and evidence inputs
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        env:
+          # Keep the extensionless LICENSE and MIT notice byte-identical on Windows.
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitattributes
+            /lyomenos/
+            /architecture/
+            /tests/lyomenos/
+            /verification/
+            /LICENSE
+            /LICENSES/MIT-NousResearch.txt
+            /LICENSE-APPLICATION.md
+            /LICENSE-HISTORY.md
+            /SOURCE-LINEAGE.md
+            /SLL-APPLICATION.json
+      - name: Select CPython
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Check architecture, run tests and replay the standalone build
+        shell: bash
+        env:
+          MINOR: ${{ matrix.python }}
+          CELLS: ${{ strategy.job-total }}
+        run: |
+          set -euo pipefail
+          python -ISB -X utf8 -W error verification/ci_genesis.py "$MINOR" "$CELLS" | tee genesis.log
+          grep -Fq "GENESIS_OK python=$MINOR " genesis.log
+
+  gate:
+    name: Genesis required
+    needs: verify
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 2
+    steps:
+      - name: Require the entire matrix
+        shell: bash
+        env:
+          RESULT: ${{ needs.verify.result }}
+        run: test "$RESULT" = success
